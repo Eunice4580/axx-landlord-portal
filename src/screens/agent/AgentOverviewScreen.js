@@ -191,6 +191,9 @@ function HouseCard({ house, onDelete, deleting, onEdit, onQRPoster, onBoost }) {
       {/* Content */}
       <View style={styles.houseContent}>
         <Text style={styles.houseTitle} numberOfLines={1}>{house.title}</Text>
+        {house.listingId ? (
+          <Text style={styles.houseListingId} numberOfLines={1}>Listing ID: {house.listingId}</Text>
+        ) : null}
         <View style={styles.houseLocationRow}>
           <LocationIcon size={13} color={C.houseLocation} />
           <Text style={styles.houseLocationText} numberOfLines={1}>
@@ -309,6 +312,9 @@ function AccommodationCard({ acc, onDelete, deleting, onEdit }) {
 
       <View style={styles.houseContent}>
         <Text style={styles.houseTitle} numberOfLines={1}>{acc.name || 'Untitled Accommodation'}</Text>
+        {acc.listingId ? (
+          <Text style={styles.houseListingId} numberOfLines={1}>Listing ID: {acc.listingId}</Text>
+        ) : null}
         <View style={styles.houseLocationRow}>
           <LocationIcon size={13} color={C.houseLocation} />
           <Text style={styles.houseLocationText} numberOfLines={1}>
@@ -705,6 +711,12 @@ export default function AgentOverviewScreen({ user, onUpload, onNotifications, o
           </View>
           <View style={styles.profileInfo}>
             <Text style={styles.profileName}>{user?.name || 'Agent'}</Text>
+            {user?.axxUserId ? (
+              <Text style={styles.profileId} numberOfLines={1}>AxxSpace ID: {user.axxUserId}</Text>
+            ) : null}
+            {user?.agentListingId ? (
+              <Text style={styles.profileId} numberOfLines={1}>Agent ID: {user.agentListingId}</Text>
+            ) : null}
             <Text style={styles.profileDetail}>{user?.email || 'No email'}</Text>
             <Text style={styles.profileDetail}>{user?.phone || user?.agentProfile?.phone || 'No phone'}</Text>
             <Text style={styles.profileDetail}>{user?.county || user?.agentProfile?.county || 'Kenya'}</Text>
@@ -1156,6 +1168,7 @@ const styles = StyleSheet.create({
   profileImgText: { color: C.white, fontSize: 26, fontWeight: '700' },
   profileInfo: { flex: 1 },
   profileName: { fontSize: 20, fontWeight: '800', color: C.title, marginBottom: 4 },
+  profileId: { fontSize: 12, fontWeight: '700', color: C.logoAccent, marginBottom: 2 },
   profileDetail: { fontSize: 14, color: C.subtitle, marginBottom: 2 },
   profileCompleteRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, marginBottom: 5 },
   profileCompleteLabel: { fontSize: 11, fontWeight: '600', color: C.subtitle },
@@ -1427,6 +1440,7 @@ const styles = StyleSheet.create({
 
   houseContent: { padding: 16, gap: 8 },
   houseTitle: { fontSize: 16, fontWeight: '700', color: C.houseTitle },
+  houseListingId: { fontSize: 11, fontWeight: '700', color: C.logoAccent },
   houseLocationRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   houseLocationText: { fontSize: 13, color: C.houseLocation, flex: 1 },
   housePrice: { fontSize: 17, fontWeight: '800', color: C.housePrice },

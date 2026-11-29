@@ -171,6 +171,7 @@ export default function AgentPortal({ onBackToPortalSelector }) {
       <AgentQRPosterScreen
         house={qrPosterTarget}
         user={user}
+        agentListingId={user?.agentListingId}
         onBack={() => { setQrPosterTarget(null); setScreen('main'); }}
       />
     );

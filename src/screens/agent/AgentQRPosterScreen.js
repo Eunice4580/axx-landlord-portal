@@ -182,9 +182,10 @@ function PosterShell({ children, viewShotRef }) {
 }
 
 /* ── Agent QR Poster */
-function AgentPoster({ user, viewShotRef }) {
+function AgentPoster({ user, agentListingId, viewShotRef }) {
   const agentUrl = `${AXXSPACE_WEB}/agent/${user?._id || ''}`;
   const name     = user?.name || user?.username || 'Agent';
+  const publicAgentId = agentListingId || user?.agentListingId;
 
   return (
     <PosterShell viewShotRef={viewShotRef}>
@@ -220,6 +221,16 @@ function AgentPoster({ user, viewShotRef }) {
         <Text style={ps.nameStripLabel}>Agent: </Text>
         <Text style={ps.nameStripValue}>{name}</Text>
       </View>
+      {user?.axxUserId || publicAgentId ? (
+        <View style={ps.agentIdStrip}>
+          {user?.axxUserId ? (
+            <Text style={ps.agentIdText}>AxxSpace ID: {user.axxUserId}</Text>
+          ) : null}
+          {publicAgentId ? (
+            <Text style={ps.agentIdText}>Agent ID: {publicAgentId}</Text>
+          ) : null}
+        </View>
+      ) : null}
 
       {/* OR VISIT */}
       <View style={ps.visitSection}>
@@ -289,6 +300,9 @@ function ListingPoster({ house, viewShotRef }) {
       {/* Info */}
       <View style={ps.infoBlock}>
         <Text style={ps.propTitle} numberOfLines={2}>{house.title}</Text>
+        {house.listingId ? (
+          <Text style={ps.listingId}>Listing ID: {house.listingId}</Text>
+        ) : null}
         <Text style={ps.propLocation}>{house.location || house.county || 'Kenya'}</Text>
         <Text style={ps.propPrice}>
           KES {Number(house.price || 0).toLocaleString()}
@@ -346,8 +360,9 @@ function ListingPoster({ house, viewShotRef }) {
 /* ══════════════════════════════════════════════════════════════════════
    Main Screen
 ══════════════════════════════════════════════════════════════════════ */
-export default function AgentQRPosterScreen({ onBack, house, user }) {
+export default function AgentQRPosterScreen({ onBack, house, user, agentListingId }) {
   const viewShotRef = useRef(null);
+  const publicAgentId = agentListingId || user?.agentListingId;
   const [downloading, setDownloading] = useState(false);
   const [sharing, setSharing] = useState(false);
 
@@ -466,6 +481,18 @@ export default function AgentQRPosterScreen({ onBack, house, user }) {
       </View>
 
       <ScrollView contentContainerStyle={s.container} showsVerticalScrollIndicator={false}>
+        {house?.listingId ? (
+          <Text style={s.publicId}>Listing ID: {house.listingId}</Text>
+        ) : (
+          <>
+            {user?.axxUserId ? (
+              <Text style={s.publicId}>AxxSpace ID: {user.axxUserId}</Text>
+            ) : null}
+            {publicAgentId ? (
+              <Text style={s.publicId}>Agent ID: {publicAgentId}</Text>
+            ) : null}
+          </>
+        )}
         <Text style={s.hint}>
           {house
             ? 'Share this poster so tenants can scan and view this listing.'
@@ -474,7 +501,7 @@ export default function AgentQRPosterScreen({ onBack, house, user }) {
 
         {house
           ? <ListingPoster house={house} viewShotRef={viewShotRef} />
-          : <AgentPoster user={user} viewShotRef={viewShotRef} />
+          : <AgentPoster user={user} agentListingId={publicAgentId} viewShotRef={viewShotRef} />
         }
 
         {/* Action Buttons Row */}
@@ -547,6 +574,7 @@ const ps = StyleSheet.create({
   propImg:   { width: '100%', height: 130 },
   infoBlock: { padding: 12, paddingBottom: 4 },
   propTitle:    { fontSize: 13, fontWeight: '800', color: NAVY, marginBottom: 3, lineHeight: 17 },
+  listingId:    { fontSize: 11, fontWeight: '800', color: RED, marginBottom: 3 },
   propLocation: { fontSize: 11, color: '#64748b', marginBottom: 2 },
   propPrice:    { fontSize: 15, fontWeight: '900', color: '#1e3a5f', marginTop: 3 },
   propPriceSub: { fontSize: 10, fontWeight: '500', color: '#64748b' },
@@ -558,6 +586,8 @@ const ps = StyleSheet.create({
   },
   nameStripLabel: { fontSize: 11, fontWeight: '600', color: '#475569' },
   nameStripValue: { fontSize: 12, fontWeight: '900', color: NAVY, letterSpacing: 0.3 },
+  agentIdStrip: { alignItems: 'center', paddingVertical: 6 },
+  agentIdText: { fontSize: 11, fontWeight: '800', color: NAVY, letterSpacing: 0.4 },
 
   visitSection: { alignItems: 'center', marginTop: 10, gap: 5 },
   orVisit:      { fontSize: 11, fontWeight: '800', color: NAVY, letterSpacing: 1 },
@@ -600,6 +630,7 @@ const s = StyleSheet.create({
   },
   closeBtnText: { color: NAVY, fontSize: 13, fontWeight: '700' },
   container:    { padding: 20, alignItems: 'center', paddingBottom: 48 },
+  publicId:     { fontSize: 12, fontWeight: '800', color: RED, textAlign: 'center', marginBottom: 8 },
   hint: { fontSize: 13, color: '#6b7280', textAlign: 'center', marginBottom: 20, lineHeight: 18 },
   
   buttonRow: {

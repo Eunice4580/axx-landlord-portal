@@ -177,6 +177,12 @@ export default function SettingsScreen({ user, onLogout, navigation }) {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Account Details</Text>
           <Row label="Full Name" value={localUser?.name} colors={colors} />
+          {localUser?.axxUserId ? (
+            <Row label="AxxSpace ID" value={localUser.axxUserId} colors={colors} />
+          ) : null}
+          {localUser?.agentListingId ? (
+            <Row label="Agent ID" value={localUser.agentListingId} colors={colors} />
+          ) : null}
           <Row label="Email" value={localUser?.email} colors={colors} />
           <Row label="Phone" value={localUser?.phone} colors={colors} />
           <Row label="Role" value={localUser?.role ? localUser.role.charAt(0).toUpperCase() + localUser.role.slice(1) : ''} colors={colors} />

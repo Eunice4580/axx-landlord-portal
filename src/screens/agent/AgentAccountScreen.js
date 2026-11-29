@@ -542,6 +542,8 @@ export default function AgentAccountScreen({ user, onLogout, onProfileUpdated, o
           <Text style={styles.cardSectionTitle}>Profile Info</Text>
           {[
             ['Name', user?.name],
+            ['AxxSpace ID', user?.axxUserId],
+            ['Agent ID', user?.agentListingId],
             ['Email', user?.email],
             ['Phone', user?.agentProfile?.phone || user?.phone],
             ['County', user?.agentProfile?.county || user?.county],

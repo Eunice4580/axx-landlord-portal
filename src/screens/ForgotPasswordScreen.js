@@ -12,7 +12,7 @@ import { authExtraAPI } from '../services/api';
 import { Spacing } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 
-export default function ForgotPasswordScreen({ onBack }) {
+export default function ForgotPasswordScreen({ onBack, role = 'landlord' }) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -20,14 +20,14 @@ export default function ForgotPasswordScreen({ onBack }) {
   const styles = getStyles(colors);
 
   const handleSubmit = async () => {
-    if (!email) {
+    if (!email.trim()) {
       Alert.alert('Missing email', 'Please enter your email address.');
       return;
     }
 
     setLoading(true);
     try {
-      await authExtraAPI.forgotPassword(email);
+      await authExtraAPI.forgotPassword(email, role);
       setSent(true);
     } catch (error) {
       Alert.alert('Failed', error.message || 'Something went wrong.');

@@ -13,12 +13,13 @@ import { useTheme } from '../context/ThemeContext';
 
 const { width } = Dimensions.get('window');
 
-export default function PropertyDetailScreen({ property, onBack }) {
+export default function PropertyDetailScreen({ property, listingId, onBack }) {
   const [currentImage, setCurrentImage] = useState(0);
   const { colors } = useTheme();
   const styles = getStyles(colors);
 
   const images = property.images || [];
+  const publicListingId = listingId || property?.listingId;
   const total = property.totalUnits || 1;
   const booked = property.bookedUnits || 0;
   const available = Math.max(0, total - booked);
@@ -57,6 +58,9 @@ export default function PropertyDetailScreen({ property, onBack }) {
       <View style={styles.content}>
         <Text style={styles.typeTag}>{property.propertyType || 'Rental'}</Text>
         <Text style={styles.title}>{property.title}</Text>
+        {publicListingId ? (
+          <Text style={styles.listingId}>Listing ID: {publicListingId}</Text>
+        ) : null}
         <Text style={styles.location}>{property.location}, {property.county}</Text>
 
         <View style={styles.metaRow}>
@@ -155,6 +159,7 @@ const getStyles = (colors) => StyleSheet.create({
     marginBottom: Spacing.two,
   },
   title: { fontSize: 22, fontWeight: 'bold', color: colors.text },
+  listingId: { fontSize: 12, fontWeight: '700', color: colors.primary, marginTop: 6 },
   location: { fontSize: 14, color: colors.textSecondary, marginTop: 4 },
   metaRow: { flexDirection: 'row', gap: Spacing.three, marginTop: Spacing.three },
   metaItem: { fontSize: 13, color: colors.text, fontWeight: '600' },

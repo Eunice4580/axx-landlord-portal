@@ -33,6 +33,10 @@ export default function ResetPasswordScreen({ token, onDone }) {
       Alert.alert('Too short', 'Password must be at least 6 characters.');
       return;
     }
+    if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
+      Alert.alert('Invalid password', 'Password must contain both letters and numbers.');
+      return;
+    }
 
     setLoading(true);
     try {
@@ -50,7 +54,9 @@ export default function ResetPasswordScreen({ token, onDone }) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Set New Password</Text>
-      <Text style={styles.message}>Enter a new password for your account.</Text>
+      <Text style={styles.message}>
+        Use at least 6 characters with both letters and numbers.
+      </Text>
 
       <View style={styles.inputRow}>
         <TextInput

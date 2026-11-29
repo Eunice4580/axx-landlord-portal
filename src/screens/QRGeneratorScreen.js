@@ -140,7 +140,7 @@ const HouseScallopBadge = ({ size = 88 }) => {
 /* ══════════════════════════════════════════════════════════════════════
    Vacancy QR Poster — mirrors website VacancyPoster design exactly
 ══════════════════════════════════════════════════════════════════════ */
-function VacancyPoster({ propertyId, source, viewShotRef }) {
+function VacancyPoster({ propertyId, listingId, source, viewShotRef }) {
   const qrValue = `${AXXSPACE_WEB}/listings/${propertyId}?ref=qr&source=${source}`;
   const qrSize = Math.round(PW * 0.58);
 
@@ -174,6 +174,9 @@ function VacancyPoster({ propertyId, source, viewShotRef }) {
         </View>
 
         <Text style={ps.scanInstruction}>SCAN TO VIEW HOUSE DETAILS AND CONTACTS</Text>
+        {listingId ? (
+          <Text style={ps.listingId}>Listing ID: {listingId}</Text>
+        ) : null}
 
         {/* QR in red-bordered box */}
         <View style={ps.qrContainer}>
@@ -230,7 +233,7 @@ function VacancyPoster({ propertyId, source, viewShotRef }) {
 /* ══════════════════════════════════════════════════════════════════════
    Main Screen
 ══════════════════════════════════════════════════════════════════════ */
-export default function QRGeneratorScreen({ propertyId, propertyTitle, onBack }) {
+export default function QRGeneratorScreen({ propertyId, propertyTitle, listingId, onBack }) {
   const [source, setSource] = useState('generic');
   const [downloading, setDownloading] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -344,6 +347,9 @@ export default function QRGeneratorScreen({ propertyId, propertyTitle, onBack })
 
       <ScrollView contentContainerStyle={s.container} showsVerticalScrollIndicator={false}>
         <Text style={s.propTitle} numberOfLines={2}>{propertyTitle}</Text>
+        {listingId ? (
+          <Text style={s.listingId}>Listing ID: {listingId}</Text>
+        ) : null}
 
         <Text style={s.sourceLabel}>Where will this QR be used?</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.chipScroll}>
@@ -362,7 +368,7 @@ export default function QRGeneratorScreen({ propertyId, propertyTitle, onBack })
           </View>
         </ScrollView>
 
-        <VacancyPoster propertyId={propertyId} source={source} viewShotRef={viewShotRef} />
+        <VacancyPoster propertyId={propertyId} listingId={listingId} source={source} viewShotRef={viewShotRef} />
 
         {/* Action Buttons Row */}
         <View style={s.buttonRow}>
@@ -427,6 +433,10 @@ const ps = StyleSheet.create({
     textAlign: 'center', fontSize: PW * 0.030, fontWeight: '800',
     color: NAVY, letterSpacing: 0.5, marginTop: 4, paddingHorizontal: 16,
   },
+  listingId: {
+    textAlign: 'center', fontSize: 11, fontWeight: '800',
+    color: NAVY, letterSpacing: 0.4, marginTop: 6,
+  },
 
   qrContainer: { alignItems: 'center', marginTop: 10 },
   qrBox: {
@@ -476,7 +486,8 @@ const s = StyleSheet.create({
   },
   closeBtnText: { color: NAVY, fontSize: 13, fontWeight: '700' },
   container:    { padding: 20, alignItems: 'center', paddingBottom: 48 },
-  propTitle:    { fontSize: 15, fontWeight: '700', color: NAVY, textAlign: 'center', marginBottom: 12 },
+  propTitle:    { fontSize: 15, fontWeight: '700', color: NAVY, textAlign: 'center', marginBottom: 4 },
+  listingId:    { fontSize: 12, fontWeight: '800', color: RED, textAlign: 'center', marginBottom: 12 },
   sourceLabel:  { fontSize: 12, fontWeight: '600', color: '#6b7280', alignSelf: 'flex-start', marginBottom: 8 },
   chipScroll:   { alignSelf: 'stretch', marginBottom: 20 },
   chipRow:      { flexDirection: 'row', gap: 8, paddingBottom: 4 },

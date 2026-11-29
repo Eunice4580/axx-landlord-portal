@@ -170,6 +170,9 @@ function PropertyCard({ item, colors, onEdit, onDelete, onBoost, onShare, onView
       <View style={styles.propBody}>
         {/* Title */}
         <Text style={[styles.propName, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>
+        {item.listingId ? (
+          <Text style={[styles.listingId, { color: ACCENT }]} numberOfLines={1}>Listing ID: {item.listingId}</Text>
+        ) : null}
 
         {/* Location */}
         {locationStr ? (
@@ -265,6 +268,9 @@ function PropertyRow({ item, colors, onEdit, onDelete, onBoost, onShare, onView 
             <Text style={[styles.rowStatusText, { color: st.text }]}>{st.label}</Text>
           </View>
         </View>
+        {item.listingId ? (
+          <Text style={[styles.listingId, { color: ACCENT }]} numberOfLines={1}>Listing ID: {item.listingId}</Text>
+        ) : null}
         <Text style={[styles.rowMeta, { color: colors.textMuted }]} numberOfLines={1}>
           {[item.category || item.type, locationStr, `${item.views || 0} views`].filter(Boolean).join(' · ')}
         </Text>
@@ -1120,6 +1126,7 @@ const styles = StyleSheet.create({
   viewsPillText: { color: '#fff', fontSize: 10, fontWeight: '700' },
   photosPillText: { color: '#fff', fontSize: 10, fontWeight: '700' },
   propBody: { padding: Spacing.three },
+  listingId: { fontSize: 10, fontWeight: '800', marginTop: -3, marginBottom: 6 },
   propName: { fontSize: FontSize.md, fontWeight: '800', letterSpacing: -0.2, marginBottom: 6 },
   locationRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
   locationText: { fontSize: FontSize.sm, flex: 1 },

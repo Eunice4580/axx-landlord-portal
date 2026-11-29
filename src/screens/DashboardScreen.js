@@ -51,8 +51,10 @@ export default function DashboardScreen({ user, onLogout }) {
   const [filter, setFilter] = useState('all');
   const [qrPropertyId, setQrPropertyId] = useState(null);
   const [qrPropertyTitle, setQrPropertyTitle] = useState('');
+  const [qrListingId, setQrListingId] = useState('');
   const [promotePropertyId, setPromotePropertyId] = useState(null);
   const [promotePropertyTitle, setPromotePropertyTitle] = useState('');
+  const [promoteListingId, setPromoteListingId] = useState('');
   const [editingProperty, setEditingProperty] = useState(null);
   const [viewingProperty, setViewingProperty] = useState(null);
   const [showWaitlist, setShowWaitlist] = useState(false);
@@ -205,6 +207,7 @@ export default function DashboardScreen({ user, onLogout }) {
       <QRStatsScreen
         propertyId={qrPropertyId}
         propertyTitle={qrPropertyTitle}
+        listingId={qrListingId}
         onBack={() => setQrPropertyId(null)}
       />
     );
@@ -215,6 +218,7 @@ export default function DashboardScreen({ user, onLogout }) {
       <QRGeneratorScreen
         propertyId={promotePropertyId}
         propertyTitle={promotePropertyTitle}
+        listingId={promoteListingId}
         onBack={() => setPromotePropertyId(null)}
       />
     );
@@ -237,6 +241,7 @@ export default function DashboardScreen({ user, onLogout }) {
     return (
       <PropertyDetailScreen
         property={viewingProperty}
+        listingId={viewingProperty.listingId}
         onBack={() => setViewingProperty(null)}
       />
     );
@@ -287,6 +292,9 @@ export default function DashboardScreen({ user, onLogout }) {
           <TouchableOpacity onPress={() => setViewingProperty(item)}>
             <Text style={styles.cardTitle}>{item.title}</Text>
           </TouchableOpacity>
+          {item.listingId ? (
+            <Text style={styles.cardListingId}>Listing ID: {item.listingId}</Text>
+          ) : null}
           <Text style={styles.cardLocation}>{item.location}{item.county ? `, ${item.county}` : ''}</Text>
           <Text style={styles.cardPrice}>KSh {Number(item.price || 0).toLocaleString()} / mo</Text>
 
@@ -348,6 +356,7 @@ export default function DashboardScreen({ user, onLogout }) {
               onPress={() => {
                 setQrPropertyId(item._id);
                 setQrPropertyTitle(item.title);
+                setQrListingId(item.listingId || '');
               }}
             >
               <Text style={styles.qrButtonText}>View QR Stats</Text>
@@ -357,6 +366,7 @@ export default function DashboardScreen({ user, onLogout }) {
               onPress={() => {
                 setPromotePropertyId(item._id);
                 setPromotePropertyTitle(item.title);
+                setPromoteListingId(item.listingId || '');
               }}
             >
               <Text style={styles.promoteButtonText}>Poster / QR</Text>
@@ -409,6 +419,9 @@ export default function DashboardScreen({ user, onLogout }) {
                   </View>
                 </View>
                 <Text style={styles.userName} numberOfLines={1}>{user?.name || 'Landlord'}</Text>
+                {user?.axxUserId ? (
+                  <Text style={styles.userId} numberOfLines={1}>AxxSpace ID: {user.axxUserId}</Text>
+                ) : null}
               </View>
               <View style={styles.headerActions}>
                 <TouchableOpacity
@@ -602,6 +615,12 @@ const getStyles = (colors) => StyleSheet.create({
     fontWeight: '700',
     color: colors.text,
   },
+  userId: {
+    fontSize: FontSize.xs,
+    fontWeight: '600',
+    color: colors.textSecondary,
+    marginTop: 2,
+  },
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -784,6 +803,12 @@ const getStyles = (colors) => StyleSheet.create({
     fontWeight: '700',
     color: colors.text,
     marginBottom: 3,
+  },
+  cardListingId: {
+    fontSize: FontSize.xs,
+    fontWeight: '700',
+    color: colors.primary,
+    marginBottom: 4,
   },
   cardLocation: {
     fontSize: FontSize.sm,

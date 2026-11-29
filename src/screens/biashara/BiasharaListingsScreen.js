@@ -141,6 +141,9 @@ function BusinessCard({ biz, colors, onEdit, onDelete, onBoost }) {
           }
           <View style={{ flex: 1, marginLeft: 10 }}>
             <Text style={[styles.bizName, { color: colors.text }]} numberOfLines={1}>{biz.name}</Text>
+            {biz.listingId ? (
+              <Text style={[styles.listingId, { color: ACCENT }]} numberOfLines={1}>Listing ID: {biz.listingId}</Text>
+            ) : null}
             {(biz.location?.town || biz.location?.county) && (
               <View style={styles.locationRow}>
                 <LocationIcon color={colors.textMuted} size={11} />
@@ -368,6 +371,7 @@ const styles = StyleSheet.create({
   bizLogo: { width: 46, height: 46, borderRadius: 10 },
   bizLogoPlaceholder: { width: 46, height: 46, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
   bizName: { fontSize: FontSize.md, fontWeight: '800', letterSpacing: -0.2 },
+  listingId: { fontSize: 10, fontWeight: '800', marginTop: 2 },
   locationRow: { flexDirection: 'row', alignItems: 'center', marginTop: 3 },
   locationText: { fontSize: 11 },
   statusBadge: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },

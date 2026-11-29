@@ -11,7 +11,7 @@ import { qrStatsAPI } from '../services/api';
 import { Spacing } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 
-export default function QRStatsScreen({ propertyId, propertyTitle, onBack }) {
+export default function QRStatsScreen({ propertyId, propertyTitle, listingId, onBack }) {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const { colors } = useTheme();
@@ -41,6 +41,9 @@ export default function QRStatsScreen({ propertyId, propertyTitle, onBack }) {
 
       <Text style={styles.title}>QR Stats</Text>
       <Text style={styles.subtitle}>{propertyTitle}</Text>
+      {listingId ? (
+        <Text style={styles.listingId}>Listing ID: {listingId}</Text>
+      ) : null}
 
       <View style={styles.statsRow}>
         <View style={styles.statCard}>
@@ -96,7 +99,8 @@ const getStyles = (colors) => StyleSheet.create({
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   backLink: { color: colors.primary, fontSize: 15, marginBottom: Spacing.three },
   title: { fontSize: 22, fontWeight: 'bold', color: colors.text },
-  subtitle: { fontSize: 14, color: colors.textSecondary, marginBottom: Spacing.four },
+  subtitle: { fontSize: 14, color: colors.textSecondary, marginBottom: Spacing.two },
+  listingId: { fontSize: 12, color: colors.primary, fontWeight: '700', marginBottom: Spacing.four },
   statsRow: { flexDirection: 'row', gap: Spacing.two, marginBottom: Spacing.four },
   statCard: {
     flex: 1,

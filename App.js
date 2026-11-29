@@ -263,10 +263,21 @@ function AppContent() {
   useEffect(() => {
     const handleUrl = (url) => {
       if (!url) return;
-      const parsed = Linking.parse(url);
-      if (parsed.path && parsed.path.startsWith('reset-password')) {
-        const token = parsed.path.split('/')[1] || parsed.queryParams?.token;
+      try {
+        const parsed = Linking.parse(url);
+        const isResetLink =
+          parsed.hostname === 'reset-password' ||
+          parsed.path === 'reset-password' ||
+          parsed.path?.startsWith('reset-password/');
+        if (!isResetLink) return;
+
+        const token = parsed.queryParams?.token ||
+          (parsed.hostname === 'reset-password'
+            ? parsed.path?.split('/')[0]
+            : parsed.path?.split('/')[1]);
         if (token) setResetToken(token);
+      } catch (error) {
+        console.log('Unable to open reset link:', error.message);
       }
     };
 

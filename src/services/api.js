@@ -316,16 +316,20 @@ export const caretakerManagementAPI = {
 };
 
 export const authExtraAPI = {
-  forgotPassword: (email) =>
+  forgotPassword: (email, role = 'landlord') =>
     apiCall('/auth/forgot-password', {
       method: 'POST',
-      body: JSON.stringify({ email, platform: 'app' }),
+      body: JSON.stringify({
+        email: email.trim().toLowerCase(),
+        role,
+        platform: 'app',
+      }),
       useAuth: false,
     }),
 };
 
 export const resetPasswordAPI = (token, password) =>
-  apiCall(`/auth/reset-password/${token}`, {
+  apiCall(`/auth/reset-password/${encodeURIComponent(token)}`, {
     method: 'POST',
     body: JSON.stringify({ password }),
     useAuth: false,

@@ -553,6 +553,12 @@ export default function BiasharaAccountScreen({ user, onLogout, onProfileUpdated
                 {/* My Account */}
                 <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>MY ACCOUNT</Text>
                 <View style={[styles.menuCard, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
+                  {localUser?.axxUserId ? (
+                    <View style={styles.menuRow}>
+                      <Text style={[styles.menuLabel, { color: colors.text }]}>AxxSpace ID</Text>
+                      <Text style={[styles.menuLabel, { color: ACCENT, textAlign: 'right' }]}>{localUser.axxUserId}</Text>
+                    </View>
+                  ) : null}
                   <SectionRow Icon={UserIcon} label="Edit Profile" sub="Name, phone, county, profile photo" onPress={() => setView('editProfile')} colors={colors} />
                   <SectionRow Icon={EyeOffIcon} label="Change Password" sub="Update your account password" onPress={() => setView('changePassword')} colors={colors} />
                 </View>
@@ -610,7 +616,7 @@ const styles = StyleSheet.create({
   body: { paddingHorizontal: Spacing.three },
   sectionLabel: { fontSize: 10, fontWeight: '800', letterSpacing: 2, marginTop: Spacing.three, marginBottom: 8 },
   menuCard: { borderWidth: 1, borderRadius: BorderRadius.xl, overflow: 'hidden', marginBottom: Spacing.two },
-  menuRow: { flexDirection: 'row', alignItems: 'center', padding: Spacing.three, borderBottomWidth: 0.5 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: Spacing.three, borderBottomWidth: 0.5 },
   menuIcon: { width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
   menuLabel: { fontSize: FontSize.base, fontWeight: '700', marginBottom: 2 },
   menuSub: { fontSize: FontSize.sm },

@@ -86,7 +86,12 @@ export default function LoginScreen({ onLoginSuccess, onBack, onCreateAccount })
   };
 
   if (showForgotPassword) {
-    return <ForgotPasswordScreen onBack={() => setShowForgotPassword(false)} />;
+    return (
+      <ForgotPasswordScreen
+        role={selectedRole}
+        onBack={() => setShowForgotPassword(false)}
+      />
+    );
   }
 
   const handleLogin = async () => {

@@ -53,6 +53,9 @@ export default function AccommodationDetailScreen() {
         <Image source={{ uri: detail.photos[0] }} style={styles.image} />
       )}
       <Text style={[styles.title, { color: colors.text }]}>{detail.title}</Text>
+      {detail.listingId ? (
+        <Text style={[styles.listingId, { color: colors.accent }]}>Listing ID: {detail.listingId}</Text>
+      ) : null}
       <Text style={[styles.location, { color: colors.textMuted }]}>{detail.location}</Text>
       <Text style={[styles.price, { color: colors.accent }]}>${detail.pricePerNight} / night</Text>
       <Text style={[styles.description, { color: colors.text }]}>{detail.description}</Text>
@@ -64,7 +67,8 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   container: { padding: 16 },
   image: { width: '100%', height: 200, borderRadius: 8, marginBottom: 12 },
-  title: { fontSize: 20, fontWeight: '600', marginBottom: 8 },
+  title: { fontSize: 20, fontWeight: '600', marginBottom: 4 },
+  listingId: { fontSize: 12, fontWeight: '700', marginBottom: 8 },
   location: { fontSize: 16, marginBottom: 4 },
   price: { fontSize: 16, fontWeight: '500', marginBottom: 12 },
   description: { fontSize: 14, lineHeight: 20 },

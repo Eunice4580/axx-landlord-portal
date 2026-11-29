@@ -462,6 +462,12 @@ export default function AccommodationAccountScreen({ user, onLogout, onProfileUp
               {/* Profile Details summary - Host Details before Appearance */}
               <SectionCard title="Host Details" colors={colors}>
                 <InfoRow label="Full Name" value={localUser?.name} colors={colors} />
+                {localUser?.axxUserId ? (
+                  <InfoRow label="AxxSpace ID" value={localUser.axxUserId} colors={colors} />
+                ) : null}
+                {localUser?.agentListingId ? (
+                  <InfoRow label="Agent ID" value={localUser.agentListingId} colors={colors} />
+                ) : null}
                 <InfoRow label="Email" value={localUser?.email} colors={colors} />
                 <InfoRow label="Phone" value={localUser?.phone} colors={colors} />
                 <InfoRow label="County" value={localUser?.county} colors={colors} />
