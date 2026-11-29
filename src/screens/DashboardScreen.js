@@ -292,9 +292,6 @@ export default function DashboardScreen({ user, onLogout }) {
           <TouchableOpacity onPress={() => setViewingProperty(item)}>
             <Text style={styles.cardTitle}>{item.title}</Text>
           </TouchableOpacity>
-          {item.listingId ? (
-            <Text style={styles.cardListingId}>Listing ID: {item.listingId}</Text>
-          ) : null}
           <Text style={styles.cardLocation}>{item.location}{item.county ? `, ${item.county}` : ''}</Text>
           <Text style={styles.cardPrice}>KSh {Number(item.price || 0).toLocaleString()} / mo</Text>
 
@@ -419,9 +416,6 @@ export default function DashboardScreen({ user, onLogout }) {
                   </View>
                 </View>
                 <Text style={styles.userName} numberOfLines={1}>{user?.name || 'Landlord'}</Text>
-                {user?.axxUserId ? (
-                  <Text style={styles.userId} numberOfLines={1}>AxxSpace ID: {user.axxUserId}</Text>
-                ) : null}
               </View>
               <View style={styles.headerActions}>
                 <TouchableOpacity
@@ -615,12 +609,6 @@ const getStyles = (colors) => StyleSheet.create({
     fontWeight: '700',
     color: colors.text,
   },
-  userId: {
-    fontSize: FontSize.xs,
-    fontWeight: '600',
-    color: colors.textSecondary,
-    marginTop: 2,
-  },
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -803,12 +791,6 @@ const getStyles = (colors) => StyleSheet.create({
     fontWeight: '700',
     color: colors.text,
     marginBottom: 3,
-  },
-  cardListingId: {
-    fontSize: FontSize.xs,
-    fontWeight: '700',
-    color: colors.primary,
-    marginBottom: 4,
   },
   cardLocation: {
     fontSize: FontSize.sm,

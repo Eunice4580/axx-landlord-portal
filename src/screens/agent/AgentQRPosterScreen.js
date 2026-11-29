@@ -221,14 +221,9 @@ function AgentPoster({ user, agentListingId, viewShotRef }) {
         <Text style={ps.nameStripLabel}>Agent: </Text>
         <Text style={ps.nameStripValue}>{name}</Text>
       </View>
-      {user?.axxUserId || publicAgentId ? (
+      {publicAgentId ? (
         <View style={ps.agentIdStrip}>
-          {user?.axxUserId ? (
-            <Text style={ps.agentIdText}>AxxSpace ID: {user.axxUserId}</Text>
-          ) : null}
-          {publicAgentId ? (
-            <Text style={ps.agentIdText}>Agent ID: {publicAgentId}</Text>
-          ) : null}
+          <Text style={ps.agentIdText}>Agent ID: {publicAgentId}</Text>
         </View>
       ) : null}
 
@@ -483,16 +478,9 @@ export default function AgentQRPosterScreen({ onBack, house, user, agentListingI
       <ScrollView contentContainerStyle={s.container} showsVerticalScrollIndicator={false}>
         {house?.listingId ? (
           <Text style={s.publicId}>Listing ID: {house.listingId}</Text>
-        ) : (
-          <>
-            {user?.axxUserId ? (
-              <Text style={s.publicId}>AxxSpace ID: {user.axxUserId}</Text>
-            ) : null}
-            {publicAgentId ? (
-              <Text style={s.publicId}>Agent ID: {publicAgentId}</Text>
-            ) : null}
-          </>
-        )}
+        ) : publicAgentId ? (
+          <Text style={s.publicId}>Agent ID: {publicAgentId}</Text>
+        ) : null}
         <Text style={s.hint}>
           {house
             ? 'Share this poster so tenants can scan and view this listing.'

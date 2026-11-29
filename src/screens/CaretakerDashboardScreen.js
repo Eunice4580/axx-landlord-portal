@@ -168,9 +168,6 @@ export default function CaretakerDashboardScreen({ user, onLogout }) {
         )}
         <View style={styles.cardBody}>
           <Text style={styles.cardTitle}>{item.title}</Text>
-          {item.listingId ? (
-            <Text style={styles.cardListingId}>Listing ID: {item.listingId}</Text>
-          ) : null}
           <Text style={styles.cardLocation}>{item.location}</Text>
 
           <View style={styles.occupancyRow}>
@@ -236,9 +233,6 @@ export default function CaretakerDashboardScreen({ user, onLogout }) {
                   <Text style={styles.roleBadgeText}>Caretaker</Text>
                 </View>
                 <Text style={styles.userName}>{user?.name || 'Caretaker'}</Text>
-                {user?.axxUserId ? (
-                  <Text style={styles.userId}>AxxSpace ID: {user.axxUserId}</Text>
-                ) : null}
               </View>
               <View style={styles.headerRight}>
                 {localUser?.profileImage ? (
@@ -320,7 +314,6 @@ const getStyles = (colors) => StyleSheet.create({
   },
   roleBadgeText: { color: colors.primary, fontSize: FontSize.xs, fontWeight: '700' },
   userName: { fontSize: FontSize['2xl'], fontWeight: '700', color: colors.text },
-  userId: { fontSize: FontSize.xs, fontWeight: '600', color: colors.textSecondary, marginTop: 2 },
   headerRight: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -446,7 +439,6 @@ const getStyles = (colors) => StyleSheet.create({
   cardImage: { width: '100%', height: 150 },
   cardBody: { padding: Spacing.three },
   cardTitle: { fontSize: FontSize.lg, fontWeight: '700', color: colors.text, marginBottom: 3 },
-  cardListingId: { fontSize: FontSize.xs, fontWeight: '700', color: colors.primary, marginBottom: 4 },
   cardLocation: { fontSize: FontSize.sm, color: colors.textSecondary, marginBottom: Spacing.two },
   occupancyRow: {
     flexDirection: 'row',

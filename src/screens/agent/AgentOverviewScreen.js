@@ -191,9 +191,6 @@ function HouseCard({ house, onDelete, deleting, onEdit, onQRPoster, onBoost }) {
       {/* Content */}
       <View style={styles.houseContent}>
         <Text style={styles.houseTitle} numberOfLines={1}>{house.title}</Text>
-        {house.listingId ? (
-          <Text style={styles.houseListingId} numberOfLines={1}>Listing ID: {house.listingId}</Text>
-        ) : null}
         <View style={styles.houseLocationRow}>
           <LocationIcon size={13} color={C.houseLocation} />
           <Text style={styles.houseLocationText} numberOfLines={1}>
@@ -312,9 +309,6 @@ function AccommodationCard({ acc, onDelete, deleting, onEdit }) {
 
       <View style={styles.houseContent}>
         <Text style={styles.houseTitle} numberOfLines={1}>{acc.name || 'Untitled Accommodation'}</Text>
-        {acc.listingId ? (
-          <Text style={styles.houseListingId} numberOfLines={1}>Listing ID: {acc.listingId}</Text>
-        ) : null}
         <View style={styles.houseLocationRow}>
           <LocationIcon size={13} color={C.houseLocation} />
           <Text style={styles.houseLocationText} numberOfLines={1}>
@@ -711,9 +705,6 @@ export default function AgentOverviewScreen({ user, onUpload, onNotifications, o
           </View>
           <View style={styles.profileInfo}>
             <Text style={styles.profileName}>{user?.name || 'Agent'}</Text>
-            {user?.axxUserId ? (
-              <Text style={styles.profileId} numberOfLines={1}>AxxSpace ID: {user.axxUserId}</Text>
-            ) : null}
             {user?.agentListingId ? (
               <Text style={styles.profileId} numberOfLines={1}>Agent ID: {user.agentListingId}</Text>
             ) : null}
@@ -1440,7 +1431,6 @@ const styles = StyleSheet.create({
 
   houseContent: { padding: 16, gap: 8 },
   houseTitle: { fontSize: 16, fontWeight: '700', color: C.houseTitle },
-  houseListingId: { fontSize: 11, fontWeight: '700', color: C.logoAccent },
   houseLocationRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   houseLocationText: { fontSize: 13, color: C.houseLocation, flex: 1 },
   housePrice: { fontSize: 17, fontWeight: '800', color: C.housePrice },
