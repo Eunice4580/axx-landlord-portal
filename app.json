@@ -15,7 +15,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FB040D"
       },
-      "package": "com.axxspace.landlordportal"
+      "package": "com.axxspace.landlordportal",
+      "versionCode": 2
     },
     "web": {
       "favicon": "./assets/favicon.png"
