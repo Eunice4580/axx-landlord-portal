@@ -97,6 +97,17 @@ const pickerStyles = StyleSheet.create({
   itemText: { fontSize: FontSize.md },
 });
 
+// Module level, so its identity is stable and its children (the text inputs)
+// are not remounted on every keystroke.
+const Field = ({ label, required, styles, children }) => (
+  <View style={styles.field}>
+    <Text style={styles.fieldLabel}>
+      {label} {required && <Text style={styles.required}>*</Text>}
+    </Text>
+    {children}
+  </View>
+);
+
 export default function AddPropertyScreen() {
   const { colors } = useTheme();
   const styles = getStyles(colors);
@@ -303,15 +314,6 @@ export default function AddPropertyScreen() {
     }
   };
 
-  const Field = ({ label, required, children }) => (
-    <View style={styles.field}>
-      <Text style={styles.fieldLabel}>
-        {label} {required && <Text style={styles.required}>*</Text>}
-      </Text>
-      {children}
-    </View>
-  );
-
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -340,7 +342,7 @@ export default function AddPropertyScreen() {
             </View>
           </View>
 
-          <Field label="Title" required>
+          <Field styles={styles} label="Title" required>
             <TextInput
               style={styles.input}
               value={title}
@@ -378,7 +380,7 @@ export default function AddPropertyScreen() {
             colors={colors}
           />
 
-          <Field label="Location / Street Address" required>
+          <Field styles={styles} label="Location / Street Address" required>
             <TextInput
               style={styles.input}
               value={location}
@@ -389,7 +391,7 @@ export default function AddPropertyScreen() {
           </Field>
 
           {isSale ? (
-            <Field label="Plot / Built-up Size">
+            <Field styles={styles} label="Plot / Built-up Size">
               <TextInput
                 style={styles.input}
                 value={plotSize}
@@ -400,7 +402,7 @@ export default function AddPropertyScreen() {
             </Field>
           ) : (
             <>
-              <Field label="Number of Units" required>
+              <Field styles={styles} label="Number of Units" required>
                 <TextInput
                   style={styles.input}
                   value={totalUnits}
@@ -437,7 +439,7 @@ export default function AddPropertyScreen() {
 
           <View style={styles.row}>
             <View style={[styles.rowItem]}>
-              <Field label="Latitude">
+              <Field styles={styles} label="Latitude">
                 <TextInput
                   style={styles.input}
                   value={lat}
@@ -449,7 +451,7 @@ export default function AddPropertyScreen() {
               </Field>
             </View>
             <View style={[styles.rowItem]}>
-              <Field label="Longitude">
+              <Field styles={styles} label="Longitude">
                 <TextInput
                   style={styles.input}
                   value={lng}
@@ -467,7 +469,7 @@ export default function AddPropertyScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Details</Text>
 
-          <Field label="Description" required>
+          <Field styles={styles} label="Description" required>
             <TextInput
               style={[styles.input, styles.textArea]}
               value={description}
@@ -480,7 +482,7 @@ export default function AddPropertyScreen() {
 
           <View style={styles.row}>
             <View style={styles.rowItem}>
-              <Field label={isSale ? 'Asking Price (KES)' : 'Monthly Rent (KES)'} required>
+              <Field styles={styles} label={isSale ? 'Asking Price (KES)' : 'Monthly Rent (KES)'} required>
                 <TextInput
                   style={styles.input}
                   value={price}
@@ -502,7 +504,7 @@ export default function AddPropertyScreen() {
                   colors={colors}
                 />
               ) : (
-                <Field label="Deposit (KES)">
+                <Field styles={styles} label="Deposit (KES)">
                   <TextInput
                     style={styles.input}
                     value={deposit}
@@ -531,7 +533,7 @@ export default function AddPropertyScreen() {
 
           <View style={styles.row}>
             <View style={styles.rowItem}>
-              <Field label="Bedrooms">
+              <Field styles={styles} label="Bedrooms">
                 <TextInput
                   style={styles.input}
                   value={bedrooms}
@@ -543,7 +545,7 @@ export default function AddPropertyScreen() {
               </Field>
             </View>
             <View style={styles.rowItem}>
-              <Field label="Bathrooms">
+              <Field styles={styles} label="Bathrooms">
                 <TextInput
                   style={styles.input}
                   value={bathrooms}
@@ -570,7 +572,7 @@ export default function AddPropertyScreen() {
 
               <View style={styles.row}>
                 <View style={styles.rowItem}>
-                  <Field label="Title / Plot Number">
+                  <Field styles={styles} label="Title / Plot Number">
                     <TextInput
                       style={styles.input}
                       value={titleNumber}
@@ -581,7 +583,7 @@ export default function AddPropertyScreen() {
                   </Field>
                 </View>
                 <View style={styles.rowItem}>
-                  <Field label="Year Built">
+                  <Field styles={styles} label="Year Built">
                     <TextInput
                       style={styles.input}
                       value={yearBuilt}
@@ -623,7 +625,7 @@ export default function AddPropertyScreen() {
                 </View>
               </View>
 
-              <Field label="Available From">
+              <Field styles={styles} label="Available From">
                 <TextInput
                   style={styles.input}
                   value={availableFrom}
@@ -635,7 +637,7 @@ export default function AddPropertyScreen() {
             </>
           )}
 
-          <Field label={isSale ? 'Viewing Notes' : 'House Rules'}>
+          <Field styles={styles} label={isSale ? 'Viewing Notes' : 'House Rules'}>
             <TextInput
               style={[styles.input, styles.textArea]}
               value={rules}
